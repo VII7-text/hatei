@@ -1,0 +1,34 @@
+@font-face{font-family:'Patrick Hand';font-display:swap;src:url(../fonts/patrick-hand.woff2) format('woff2')}
+@font-face{font-family:'Bangers';font-display:swap;src:url(../fonts/bangers.woff2) format('woff2')}
+:root{color-scheme:dark;--tinta:#141414;--papel:#fbfbfb;--barra:60px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#fff;font:19px/1.2 'Patrick Hand','Comic Sans MS',cursive;
+ background:#1b1b1b repeating-linear-gradient(48deg,transparent 0 9px,#262626 9px 10px)}
+/* mesa y libro */
+#mesa{flex:1;min-height:0;display:flex;overflow:hidden;touch-action:pan-y pinch-zoom}
+#libro{position:relative;flex:none;margin:auto;width:calc(var(--w)*var(--n));height:calc(var(--w)*1.5);transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.hoja{position:absolute;top:0;right:0;width:var(--w);height:100%;transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(2600px) rotateY(0deg);transition:transform .8s cubic-bezier(.4,.1,.2,1),opacity .5s}
+.hoja.pasada{transform:perspective(2600px) rotateY(-180deg)}
+.una .hoja.pasada{opacity:0}
+.cara{position:absolute;inset:0;overflow:hidden;background:var(--papel);color:var(--tinta);container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px #000,0 8px 26px #000a;user-select:none;-webkit-user-select:none}
+.dorso{transform:rotateY(180deg)}
+.cara img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cara::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0004,#0000 7%)}
+.dorso::after{background:linear-gradient(270deg,#0004,#0000 7%)}
+.una .cara::after{display:none}
+.contra{background:var(--tinta);color:#fff;display:grid;place-items:center}
+.contra::before{content:"";position:absolute;inset:3cqw;border:.6cqw solid #fff}
+.contra p{margin:0;font:22cqw/1 'Bangers',Impact,sans-serif;letter-spacing:.02em}
+/* ampliado */
+.lupa #mesa{overflow:auto;touch-action:auto}
+.lupa #libro{margin:20px auto}
+/* controles */
+nav{flex:none;min-height:var(--barra);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;background:#141414;border-top:3px solid #fff}
+button{font:inherit;min-width:44px;height:44px;padding:0 14px;color:var(--tinta);background:#fff;border:3px solid #fff;border-radius:3px 9px 4px 11px/8px 3px 10px 4px;cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#141414;color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+#donde{min-width:118px;text-align:center;margin:0}
+@media(max-width:420px){nav{gap:5px;padding:6px}button{padding:0 9px}#donde{min-width:84px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
